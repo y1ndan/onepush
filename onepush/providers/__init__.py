@@ -22,6 +22,7 @@ from . import lark
 from . import gotify
 from . import ntfy
 from . import wpush
+from . import wxpusher
 
 _all_providers = {
     bark.Bark.name: bark.Bark,
@@ -41,5 +42,6 @@ _all_providers = {
     lark.Lark.name: lark.Lark,
     gotify.Gotify.name: gotify.Gotify,
     ntfy.Ntfy.name: ntfy.Ntfy,
-    wpush.WPush.name: wpush.WPush
+    wpush.WPush.name: wpush.WPush,
+    wxpusher.WxPusher.name: wxpusher.WxPusher,
 }

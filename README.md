@@ -51,6 +51,21 @@ You can also use the alias `key` for `device_key`:
 notify('bark', key='YOUR_BARK_KEY', title='OnePush', content='Hello World!')
 ```
 
+### WxPusher
+
+To notify yourself when a job finishes, store a [WxPusher Simple Push Token](https://wxpusher.zjiecode.com/docs/spt.html?utm_source=onepush&utm_medium=integration&utm_campaign=onepush-spt&utm_content=guide-spt#get) in the `WXPUSHER_SPT` environment variable. Keep the token out of source control and logs.
+
+```python
+import os
+
+from onepush import notify
+
+notify('wxpusher', spt=os.environ['WXPUSHER_SPT'],
+       title='Nightly backup', content='Completed in 12 minutes.')
+```
+
+The optional title and the content are sent as plain text. OnePush returns the HTTP response when WxPusher accepts the message for one recipient. This does not confirm delivery to a device. A rejected request or recipient raises `onepush.exceptions.NotificationError`.
+
 ## Proxy Support
 
 You can use proxy with any notifier by adding the `proxies` parameter:
